@@ -49,7 +49,7 @@ test('ignores only the disposable top-level Vitest transform cache',()=>{
 test('requires matching optional native packages while excluding other target binaries',()=>{
  const root=mkdtempSync(path.join(os.tmpdir(),'ud-node-target-'));
  const put=(name,version)=>{mkdirSync(path.join(root,name),{recursive:true});writeFileSync(path.join(root,name,'package.json'),JSON.stringify({version}));};
- const lock={packages:{'':{},'node_modules/pure':{version:'1.0.0'},'node_modules/@native/linux':{version:'2.0.0',optional:true,os:['linux'],cpu:['arm64'],libc:['glibc'],integrity:'sha512-frozen'},'node_modules/@native/musl':{version:'2.0.0',optional:true,os:['linux'],cpu:['arm64'],libc:['musl']},'node_modules/@native/darwin':{version:'2.0.0',optional:true,os:['darwin'],cpu:['arm64']},'node_modules/not-linux':{version:'1.0.0',os:['!linux']}}};
+ const lock={packages:{'':{},'node_modules/pure':{version:'1.0.0'},'node_modules/@native/linux':{version:'2.0.0',optional:true,os:['linux'],cpu:['arm64'],libc:['glibc'],integrity:'sha512-frozen'},'node_modules/@native/musl':{version:'2.0.0',optional:true,os:['linux'],cpu:['arm64'],libc:['musl']},'node_modules/@native/darwin':{version:'2.0.0',optional:true,os:['darwin'],cpu:['arm64']},'node_modules/not-linux':{version:'1.0.0',os:['!linux']},'node_modules/@native/wasm':{version:'2.0.0',optional:true,os:['wasi'],dependencies:{'@peer/core':'2.0.0'}},'node_modules/@peer/core':{version:'2.0.0',optional:true,peer:true}}};
  try{
   put('pure','1.0.0');
   expect(()=>validateNodeTargetPackages(root,lock,{os:'linux',cpu:'arm64',libc:'glibc'})).toThrow(/Missing target.*@native\/linux/);
