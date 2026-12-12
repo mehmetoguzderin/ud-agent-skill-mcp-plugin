@@ -26,7 +26,7 @@ export function validateNodeTargetPackages(directory,lock,{os,cpu,libc}) {
     if(!name.startsWith('node_modules/')||typeof item.version!=='string')throw new Error('Unsupported locked Node package record.');
     if(!matches(item.os,os)||!matches(item.cpu,cpu)||!matches(item.libc,libc))continue;
     const relative=name.slice('node_modules/'.length),file=path.join(directory,relative,'package.json');
-    let info;try{info=lstatSync(file);}catch{throw new Error('Missing target Node package: '+name);}
+    let info;try{info=lstatSync(file);}catch{if(item.optional&&item.peer)continue;throw new Error('Missing target Node package: '+name);}
     if(info.isSymbolicLink()||!info.isFile()||info.size>4*1024**2)throw new Error('Invalid target Node package manifest: '+name);
     const raw=readFileSync(file),manifest=JSON.parse(raw.toString('utf8'));
     if(manifest.version!==item.version)throw new Error('Stale target Node package version: '+name);
